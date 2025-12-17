@@ -1,20 +1,7 @@
 export const CONFIG = {
   player: {
     minSize: 18,
-    moveSpeed: 140
-  },
-
-  enemies: {
-    baseSizeMin: 9,
-    baseSizeMax: 27,
-
-    // opzionale: fai crescere leggermente la size col tempo, ma con cap
-    sizeScalePerDifficulty: 0.15, // 0 = size fissa
-    maxExtraSize: 9,
-
-    baseSpeedMin: 55,
-    baseSpeedMax: 110,
-    speedPerDifficulty: 9.80665,
+    moveSpeed: 140,
   },
 
   spawn: {
@@ -23,18 +10,33 @@ export const CONFIG = {
     intervalDecreasePerDifficulty: 0.08,
   },
 
-  growthOnHit: {
-    // ✅ nuova regola: crescita dipende dalla size del nemico
-    // growth = enemy.size * factor * nonlinearScale(player.size)
-    factor: 0.25,     // scala principale (0.12–0.25 tipico)
-    exponent: 0.980665,   // curva sulla size nemico (1 = lineare; <1 attenua i grandi)
-    k: 0.50,          // attenua crescita quando il player è già grande
-    minAdd: 0.35,     // minimo per far “sentire” l’hit
-    maxAdd: 9.80665,      // evita spike ingestibili
+  enemies: {
+    sizeMin: 12,
+    sizeMax: 22,
+    speedMin: 55,
+    speedMax: 110,
+    speedPerDifficulty: 22,
+  },
+
+  difficulty: {
+    // come avevi: cresce col tempo
+    k: 0.18,
+    max: 10,
   },
 
   action: {
-    // se già lo stai usando come fix anti-stallo, mettilo qui
-    sizeRefundPerKill: 0.12,
+    cooldownBase: 0.25,
+    cooldownMin: 0.08,
+    cooldownDecreasePerDifficulty: 0.02,
+    duration: 0.06,
+    thicknessBase: 10,
+    thicknessPerDifficulty: 2,
+    // se lo usi come anti-stallo
+    sizeRefundPerKill: 0.0, // tienilo 0 per ora se vuoi solo fix strutturali
+  },
+
+  ui: {
+    font: "12px monospace",
+    color: "#aaa",
   },
 };
