@@ -189,9 +189,6 @@ export class Game {
 
   // ---------- PLAYER ----------
   _updatePlayerMove(dt, d) {
-    if (!Number.isFinite(this.player.speed)) {
-      console.log("BAD speed:", this.player.speed, CONFIG.player);
-    }
     const p = this.player;
 
     // input da tastiera

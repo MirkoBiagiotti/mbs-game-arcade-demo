@@ -1,7 +1,7 @@
 export const CONFIG = {
   player: {
     minSize: 18,
-    moveSpeed: 140,
+    moveSpeed: 140
   },
 
   enemies: {
