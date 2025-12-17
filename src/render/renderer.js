@@ -3,21 +3,22 @@ import { CONFIG } from "../game/config.js";
 
 export function renderAll(engine, ctx) {
   const g = engine.gctx;
-  engine.clear("#000");
+  engine.clear(CONFIG.game.colors.bg);
 
   // player
-  drawSquare(g, ctx.player.x, ctx.player.y, ctx.player.size, "#fff");
+  drawEntity(g, ctx.player);
+
 
   // enemies
   for (const en of ctx.run.enemies) {
-    drawSquare(g, en.x, en.y, en.size, en.color);
+    drawEntity(g, en);
   }
 
   // shot
   if (ctx.run.shot.active) {
     g.save();
     g.globalAlpha = 0.9;
-    g.strokeStyle = "#7ff";
+    g.strokeStyle = "#ff0000";
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(Math.round(ctx.player.x), Math.round(ctx.player.y));
@@ -27,7 +28,7 @@ export function renderAll(engine, ctx) {
   }
 
   // UI
-  g.fillStyle = CONFIG.ui.color;
+  g.fillStyle = CONFIG.ui.textColor;
   g.font = CONFIG.ui.font;
 
   g.textAlign = "left";
@@ -49,13 +50,47 @@ export function renderAll(engine, ctx) {
   engine.blit();
 }
 
-function drawSquare(g, x, y, size, color) {
+function drawSquare(g, x, y, size, fill, stroke = null) {
   const s = Math.round(size);
-  g.fillStyle = color;
-  g.fillRect(
-    Math.round(x - s / 2),
-    Math.round(y - s / 2),
-    s,
-    s
-  );
+  const rx = Math.round(x - s / 2);
+  const ry = Math.round(y - s / 2);
+
+  g.fillStyle = fill;
+  g.fillRect(rx, ry, s, s);
+
+  if (stroke) {
+    g.strokeStyle = stroke;
+    g.lineWidth = 2;
+    g.strokeRect(rx, ry, s, s);
+  }
+}
+
+function drawCircle(g, x, y, diameter, fill, stroke = null) {
+  const r = Math.max(1, Math.round(diameter / 2));
+  const cx = Math.round(x);
+  const cy = Math.round(y);
+
+  g.beginPath();
+  g.arc(cx, cy, r, 0, Math.PI * 2);
+  g.closePath();
+
+  g.fillStyle = fill;
+  g.fill();
+
+  if (stroke) {
+    g.strokeStyle = stroke;
+    g.lineWidth = 2;
+    g.stroke();
+  }
+}
+
+function drawEntity(g, e) {
+  if (e.shape === "circle") {
+    drawCircle(g, e.x, e.y, e.size, e.fill, e.stroke);
+  } else if (e.shape === "rect") {
+    drawSquare(g, e.x, e.y, e.size, e.fill, e.stroke);
+  } else {
+    // fallback: se aggiungi una shape e dimentichi il renderer
+    drawSquare(g, e.x, e.y, e.size, e.fill, e.stroke);
+  }
 }

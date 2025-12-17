@@ -31,3 +31,56 @@ export function touchingBorder(player, w, h) {
     (player.y + half) >= h
   );
 }
+
+export function hitEntity(a, b) {
+  const sa = a.shape, sb = b.shape;
+
+  if (sa === "circle" && sb === "circle") {
+    return hitCircleCircle(a, b);
+  }
+  if (sa === "rect" && sb === "rect") {
+    return hitRectRect(a, b);
+  }
+  // circle-rect (in entrambe le direzioni)
+  if (sa === "circle" && sb === "rect") {
+    return hitCircleRect(a, b);
+  }
+  if (sa === "rect" && sb === "circle") {
+    return hitCircleRect(b, a); // inverti
+  }
+
+  // fallback (non dovrebbe succedere): usa AABB
+  return aabbHit(a.x, a.y, a.size, a.size, b.x, b.y, b.size, b.size);
+}
+
+export function hitRectRect(a, b) {
+  return aabbHit(a.x, a.y, a.size, a.size, b.x, b.y, b.size, b.size);
+}
+
+export function hitCircleCircle(a, b) {
+  const ra = a.size / 2;
+  const rb = b.size / 2;
+  const dx = a.x - b.x;
+  const dy = a.y - b.y;
+  const r = ra + rb;
+  return (dx * dx + dy * dy) <= (r * r);
+}
+
+// a = circle, b = rect (rettangolo centrato)
+export function hitCircleRect(circle, rect) {
+  const r = circle.size / 2;
+  const half = rect.size / 2;
+
+  // punto del rettangolo più vicino al centro del cerchio
+  const closestX = clamp(circle.x, rect.x - half, rect.x + half);
+  const closestY = clamp(circle.y, rect.y - half, rect.y + half);
+
+  const dx = circle.x - closestX;
+  const dy = circle.y - closestY;
+
+  return (dx * dx + dy * dy) <= (r * r);
+}
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}

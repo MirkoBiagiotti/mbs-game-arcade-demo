@@ -31,6 +31,12 @@ function spawnOne(d, w, h) {
   if (side === 2) { x = Math.random() * w; y = -20; }
   if (side === 3) { x = Math.random() * w; y = h + 20; }
 
-  const color = d > 6 ? "#ff8" : (d > 3 ? "#f84" : "#f33");
-  return createEnemy({ x, y, size, speed, color });
+  const pool = CONFIG.shapes.enemyPool;
+  const shape = pool[Math.floor(Math.random() * pool.length)];
+
+
+  const fill = CONFIG.enemies.colors.fill;
+  const stroke = CONFIG.enemies.colors.stroke;
+
+  return createEnemy({ x, y, size, speed, shape, fill, stroke });
 }

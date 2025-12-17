@@ -4,9 +4,15 @@ export function createPlayer(w, h) {
   return {
     x: w / 2,
     y: h / 2,
-    size: CONFIG.player.minSize,    // hitbox size (onesta)
+    size: CONFIG.player.minSize,
     minSize: CONFIG.player.minSize,
     speed: CONFIG.player.moveSpeed,
+
+    shape: CONFIG.shapes.player,
+
+    // ✅ colori in entità
+    fill: CONFIG.player.colors.fill,
+    stroke: CONFIG.player.colors.stroke,
   };
 }
 
@@ -26,6 +32,8 @@ export function createRunState() {
   };
 }
 
-export function createEnemy({ x, y, size, speed, color }) {
-  return { x, y, size, speed, color };
+export function createEnemy({ x, y, size, speed, shape, fill, stroke }) {
+  return { x, y, size, speed, shape, fill, stroke };
 }
+
+

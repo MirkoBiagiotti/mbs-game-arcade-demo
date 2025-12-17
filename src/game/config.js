@@ -1,7 +1,17 @@
 export const CONFIG = {
+  game: {
+    colors: {
+      bg: "#000",
+    }
+  },
+
   player: {
     minSize: 18,
     moveSpeed: 140,
+    colors: {
+      fill: "#fff",
+      stroke: null, // oppure "#000" se vuoi bordo
+    }
   },
 
   spawn: {
@@ -10,17 +20,31 @@ export const CONFIG = {
     intervalDecreasePerDifficulty: 0.08,
   },
 
+  shot: {
+    colors: { 
+      strokeStyle: "#ff0" 
+    }
+  },
+
   enemies: {
-    sizeMin: 12,
-    sizeMax: 22,
-    speedMin: 55,
-    speedMax: 110,
-    speedPerDifficulty: 22,
+    sizeMin: 9,
+    sizeMax: 27,
+    speedMin: 9.81,
+    speedMax: 98.1,
+    speedPerDifficulty: 9.81,
+    colors: {
+      fill: "#000",     // speculare del player
+      stroke: "#fff",
+      // opzionale: accento per differenziare “tier” senza cambiare il concetto
+      tier1: "#2b0a0a",
+      tier2: "#6c0c0cff",
+      tier3: "#ff00d9",
+    }
   },
 
   difficulty: {
-    // come avevi: cresce col tempo
-    k: 0.18,
+    // cresce col tempo
+    k: 0.981,
     max: 10,
   },
 
@@ -35,8 +59,35 @@ export const CONFIG = {
     sizeRefundPerKill: 0.0, // tienilo 0 per ora se vuoi solo fix strutturali
   },
 
+  colors: {
+    bg: "#000",
+
+    player: {
+      fill: "#fff",
+      stroke: null, // oppure "#000" se vuoi bordo
+    },
+
+    enemy: {
+      fill: "#000",     // speculare del player
+      stroke: "#fff",
+      // opzionale: accento per differenziare “tier” senza cambiare il concetto
+      tier1: "#2b0a0a",
+      tier2: "#6c0c0cff",
+      tier3: "#ff00d9",
+    },
+
+    shot: {
+      strokeStyle: "#ff0"
+    },
+  },
+
+  shapes: {
+    player: "circle",                 // player sempre cerchio
+    enemyPool: ["rect"] //["rect", "circle"],    // aggiungere altre in futuro
+  },
+
   ui: {
+    textColor: "#ff0000",
     font: "12px monospace",
-    color: "#aaa",
   },
 };
