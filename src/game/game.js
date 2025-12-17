@@ -1,3 +1,5 @@
+import { CONFIG } from "./config.js";
+
 export class Game {
   constructor(engine) {
     this.e = engine;
@@ -10,11 +12,11 @@ export class Game {
     this.player = {
       x: engine.baseW / 2,
       y: engine.baseH / 2,
-      minSize: 10,
-      size: 10,
-      speed: 140,      // solo in MOVE
-      growthBase: 3.2,     // quanto cresce a hit
+      size: CONFIG.player.minSize,
+      minSize: CONFIG.player.minSize,
+      speed: CONFIG.player.moveSpeed,
     };
+
 
     this.enemies = [];
     this.spawn = {
@@ -165,7 +167,7 @@ export class Game {
     // reset player
     this.player.x = this.e.baseW / 2;
     this.player.y = this.e.baseH / 2;
-    this.player.size = 10;
+    this.player.size = CONFIG.player.minSize;
 
     // reset enemies
     this.enemies.length = 0;
@@ -187,6 +189,9 @@ export class Game {
 
   // ---------- PLAYER ----------
   _updatePlayerMove(dt, d) {
+    if (!Number.isFinite(this.player.speed)) {
+      console.log("BAD speed:", this.player.speed, CONFIG.player);
+    }
     const p = this.player;
 
     // input da tastiera
@@ -212,7 +217,8 @@ export class Game {
     const len = Math.hypot(ax, ay) || 1;
     ax /= len; ay /= len;
 
-    const speed = p.speed * (1 + d * 0.18);
+    const baseSpeed = CONFIG.player.moveSpeed;
+    const speed = baseSpeed * (1 + d * 0.18);
     p.x += ax * speed * dt;
     p.y += ay * speed * dt;
 
@@ -261,18 +267,25 @@ export class Game {
 
         this.player.size = Math.max(
           this.player.minSize,
-          this.player.size - 0.12
-        );        
+          this.player.size - CONFIG.action.sizeRefundPerKill
+        );
       }
     }
   }
 
   // ---------- ENEMIES ----------
   _spawnEnemy(d) {
-    const size = 10 + Math.random() * 10;
-    const speed = 55 + Math.random() * 55 + d * 22;
+    const sMin = CONFIG.enemies.baseSizeMin;
+    const sMax = CONFIG.enemies.baseSizeMax;
 
-    // spawn dai bordi
+    const extra = Math.min(CONFIG.enemies.maxExtraSize, d * CONFIG.enemies.sizeScalePerDifficulty);
+    const size = (sMin + Math.random() * (sMax - sMin)) + extra;
+
+    const vMin = CONFIG.enemies.baseSpeedMin;
+    const vMax = CONFIG.enemies.baseSpeedMax;
+    const speed = (vMin + Math.random() * (vMax - vMin)) + d * CONFIG.enemies.speedPerDifficulty;
+
+    // spawn dai bordi (come avevi)
     const side = Math.floor(Math.random() * 4);
     let x, y;
     if (side === 0) { x = -20; y = Math.random() * this.e.baseH; }
@@ -284,10 +297,11 @@ export class Game {
       x, y,
       size,
       speed,
-      // colori semplici: più è “tardi”, più tende al giallo
       color: d > 6 ? "#ff8" : (d > 3 ? "#f84" : "#f33")
     });
   }
+
+
 
   _updateEnemies(dt, d) {
     const p = this.player;
@@ -307,23 +321,36 @@ export class Game {
 
   _handlePlayerHits() {
     const p = this.player;
-    const k = 0.8;
+
+    const { factor, exponent, k, minAdd, maxAdd } = CONFIG.growthOnHit;
 
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       const en = this.enemies[i];
+
       const hit = aabbHit(
         p.x, p.y, p.size, p.size,
         en.x, en.y, en.size, en.size
       );
+
       if (hit) {
-        // crescita non lineare: più sei grande, meno cresci
-        const scale = Math.pow(p.minSize / Math.max(p.minSize, p.size),k);
-        const growth = p.growthBase * scale;
+        // crescita legata al nemico, ma controllata
+        const enemyTerm = Math.pow(en.size, exponent);
+
+        // attenua se il player è già grande (evita “morte inevitabile”)
+        const scale = Math.pow(p.minSize / Math.max(p.minSize, p.size), k);
+
+        let growth = enemyTerm * factor * scale;
+
+        // clamp per stabilità di design
+        growth = Math.max(minAdd, Math.min(maxAdd, growth));
+
         p.size += growth;
         this.enemies.splice(i, 1);
       }
     }
   }
+
+
 
   _touchingBorder() {
     const p = this.player;
