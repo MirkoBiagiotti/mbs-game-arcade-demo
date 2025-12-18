@@ -4,6 +4,7 @@ import { CONFIG } from "../game/config.js";
 export function renderAll(engine, ctx) {
   const g = engine.gctx;
   engine.clear(CONFIG.game.colors.bg);
+  drawDeathBorder(g, engine.baseW, engine.baseH);
 
   // player
   drawEntity(g, ctx.player);
@@ -30,24 +31,24 @@ export function renderAll(engine, ctx) {
   g.font = CONFIG.ui.font;
 
   g.textAlign = "left";
-  g.fillText(`MODE: ${ctx.run.mode ?? "-"}`, 8, 16);
+  g.fillText(`MODE: ${ctx.run.mode ?? "-"}`, 20, 30);
 
   g.textAlign = "center";
   if (ctx.state === STATES.MENU) {
-    g.fillText("TOUCH THE PLAYER", engine.baseW / 2, 40);
+    g.fillText("TOUCH THE PLAYER", engine.baseW / 2, 30);
   } else if (ctx.state === STATES.CHOOSE) {
-    g.fillText("TOUCH SX: MOVE GAME  |  TOUCH DX: ACTION GAME", engine.baseW / 2, 40);
-    g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 60);
-    g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, 80);
+    g.fillText("TOUCH SX: MOVE GAME  |  TOUCH DX: ACTION GAME", engine.baseW / 2, 30);
+    g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 65);
+    g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, 85);
   } else if (ctx.state === STATES.RUN) {
-    g.fillText(`TIME: ${ctx.run.time.toFixed(1)}s   BEST: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 16);
+    g.fillText(`TIME: ${ctx.run.time.toFixed(1)}s   BEST: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 30);
     if (ctx.run.mode === "ACTION") {
-      g.fillText(`KILLS: ${ctx.run.kills}`, engine.baseW / 2, 34);
+      g.fillText(`KILLS: ${ctx.run.kills}`, engine.baseW / 2, 50);
     }
   } else if (ctx.state === STATES.GAMEOVER) {
-    g.fillText(`GAME OVER  -  TIME: ${ctx.run.time.toFixed(1)}s`, engine.baseW / 2, 50);
-    g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 60);
-    g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, 80);
+    g.fillText(`GAME OVER  -  TIME: ${ctx.run.time.toFixed(1)}s`, engine.baseW / 2, (engine.baseH / 2));
+    g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, (engine.baseH / 2) + 15);
+    g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, (engine.baseH / 2) + 30);
 
 
   }
@@ -99,3 +100,18 @@ function drawEntity(g, e) {
     drawSquare(g, e.x, e.y, e.size, e.fill, e.stroke);
   }
 }
+
+function drawDeathBorder(g, w, h) {
+  const x = 0;
+  const y = 0;
+  const ww = Math.max(0, w);
+  const hh = Math.max(0, h);
+
+  g.save();
+  g.strokeStyle = CONFIG.game.colors.deathBorder;
+  g.globalAlpha = 0.35;
+  g.lineWidth = 2;
+  g.strokeRect(x, y, ww, hh);
+  g.restore();
+}
+

@@ -2,11 +2,12 @@ export const CONFIG = {
   game: {
     colors: {
       bg: "#000",
+      deathBorder: "#ff0000"
     }
   },
 
   player: {
-    minSize: 18,
+    minSize: 9,
     moveSpeed: 140,
     colors: {
       fill: "#fff",
@@ -28,13 +29,13 @@ export const CONFIG = {
 
   enemies: {
     sizeMin: 9,
-    sizeMax: 27,
-    sizeStep: 0.0981,
+    sizeMax: 18,
+    sizeStep: 0.25,
     speedMin: 9.81,
     speedMax: 98.1,
     speedPerDifficulty: 0.981,
     colors: {
-      fill: "#000",     // speculare del player
+      fill: "#000000",
       stroke: "#fff",
       // opzionale: accento per differenziare “tier” senza cambiare il concetto
       tier1: "#2b0a0a",
@@ -57,28 +58,6 @@ export const CONFIG = {
     thicknessBase: 1,
     thicknessPerDifficulty: 1,
     sizeRefundPerKill: 0.0,
-  },
-
-  colors: {
-    bg: "#000",
-
-    player: {
-      fill: "#fff",
-      stroke: null,
-    },
-
-    enemy: {
-      fill: "#000",     
-      stroke: "#fff",
-      // optional: accent to differentiate “tier” without changing the concept
-      tier1: "#2b0a0a",
-      tier2: "#6c0c0cff",
-      tier3: "#ff00d9",
-    },
-
-    shot: {
-      strokeStyle: "#ff0"
-    },
   },
 
   shapes: {
