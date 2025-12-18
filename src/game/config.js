@@ -11,7 +11,7 @@ export const CONFIG = {
     moveSpeed: 140,
     colors: {
       fill: "#fff",
-      stroke: null, // oppure "#000" se vuoi bordo
+      stroke: null,
     }
   },
 
@@ -37,15 +37,10 @@ export const CONFIG = {
     colors: {
       fill: "#000000",
       stroke: "#fff",
-      // opzionale: accento per differenziare “tier” senza cambiare il concetto
-      tier1: "#2b0a0a",
-      tier2: "#6c0c0cff",
-      tier3: "#ff00d9",
     }
   },
 
   difficulty: {
-    // cresce col tempo
     k: 0.981,
     max: 10,
   },

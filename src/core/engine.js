@@ -55,8 +55,6 @@ export class Engine {
     const dpr = this._dpr || (window.devicePixelRatio || 1);
     const sx = (e.clientX - rect.left) * dpr;
     const sy = (e.clientY - rect.top) * dpr;
-
-    // da schermo -> coordinate canvas interno
     const x = (sx - this._offsetX) / this._scale;
     const y = (sy - this._offsetY) / this._scale;
 

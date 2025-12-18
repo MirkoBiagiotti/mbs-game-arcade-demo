@@ -46,10 +46,10 @@ export function hitEntity(a, b) {
     return hitCircleRect(a, b);
   }
   if (sa === "rect" && sb === "circle") {
-    return hitCircleRect(b, a); // inverti
+    return hitCircleRect(b, a);
   }
 
-  // fallback (non dovrebbe succedere): usa AABB
+  // fallback: use AABB
   return aabbHit(a.x, a.y, a.size, a.size, b.x, b.y, b.size, b.size);
 }
 
@@ -66,12 +66,10 @@ export function hitCircleCircle(a, b) {
   return (dx * dx + dy * dy) <= (r * r);
 }
 
-// a = circle, b = rect (rettangolo centrato)
 export function hitCircleRect(circle, rect) {
   const r = circle.size / 2;
   const half = rect.size / 2;
 
-  // punto del rettangolo più vicino al centro del cerchio
   const closestX = clamp(circle.x, rect.x - half, rect.x + half);
   const closestY = clamp(circle.y, rect.y - half, rect.y + half);
 
