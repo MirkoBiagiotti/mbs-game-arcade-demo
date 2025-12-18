@@ -1,6 +1,6 @@
 import { CONFIG } from "./config.js";
 import { STATES, setState } from "../core/state.js";
-import { loadBestTime, saveBestTime, loadBestKills,saveBestKills } from "../core/storage.js";
+import { loadBestTime, saveBestTime, loadBestKills, saveBestKills } from "../core/storage.js";
 import { createPlayer, createRunState } from "./entities.js";
 import { difficulty, updateSpawn } from "./systems/spawner.js";
 import { updatePlayerMove, clampPlayer, updateEnemies } from "./systems/movement.js";
@@ -24,6 +24,14 @@ export class Game {
 
   update(dt) {
     const input = { pointer: this.e.pointer, keys: this.e.keys };
+    // --- pause: text button on top dx ---
+    if ((this.state === STATES.RUN || this.state === STATES.PAUSED) && input.pointer.pressed) {
+      if (hitPauseButton(input.pointer.x, input.pointer.y, this.e.baseW)) {
+        this.state = (this.state === STATES.RUN) ? STATES.PAUSED : STATES.RUN;
+        return; // prevent the same click from doing anything else
+      }
+    }
+
 
     if (this.state === STATES.MENU) {
       if (input.pointer.pressed && hitPlayer(this.player, input.pointer.x, input.pointer.y)) {
@@ -43,6 +51,10 @@ export class Game {
 
     if (this.state === STATES.GAMEOVER) {
       if (input.pointer.pressed) setState(this, STATES.CHOOSE);
+      return;
+    }
+
+    if (this.state === STATES.PAUSED) {
       return;
     }
 
@@ -94,7 +106,7 @@ export class Game {
       this.bestTime = this.run.time;
       saveBestTime(this.bestTime);
     }
-    if(this.run.kills > this.bestKills) {
+    if (this.run.kills > this.bestKills) {
       this.bestKills = this.run.kills;
       saveBestKills(this.bestKills);
     }
@@ -105,3 +117,16 @@ function hitPlayer(p, x, y) {
   const half = p.size / 2;
   return x >= p.x - half && x <= p.x + half && y >= p.y - half && y <= p.y + half;
 }
+
+function hitPauseButton(px, py, w) {
+  // "Simple" clickable area (top right text)
+  // Tuning: If the UI changes, it updates only here and in the renderer
+  const pad = 20;
+  const bw = 90;  // click box width
+  const bh = 20;  // click box height
+  const x = w - bw - pad;
+  const y = pad;
+
+  return px >= x && px <= x + bw && py >= y && py <= y + bh;
+}
+

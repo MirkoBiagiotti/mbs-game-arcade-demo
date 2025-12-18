@@ -2,6 +2,7 @@ export const STATES = {
   MENU: "MENU",
   CHOOSE: "CHOOSE",
   RUN: "RUN",
+  PAUSED: "PAUSED",
   GAMEOVER: "GAMEOVER",
 };
 

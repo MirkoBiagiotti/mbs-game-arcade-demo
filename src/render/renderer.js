@@ -32,6 +32,11 @@ export function renderAll(engine, ctx) {
 
   g.textAlign = "left";
   g.fillText(`MODE: ${ctx.run.mode ?? "-"}`, 20, 30);
+  
+  
+  if (ctx.state === STATES.RUN || ctx.state === STATES.PAUSED) {
+    drawPauseButton(g, engine.baseW);
+  }
 
   g.textAlign = "center";
   if (ctx.state === STATES.MENU) {
@@ -49,9 +54,12 @@ export function renderAll(engine, ctx) {
     g.fillText(`GAME OVER  -  TIME: ${ctx.run.time.toFixed(1)}s`, engine.baseW / 2, (engine.baseH / 2));
     g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, (engine.baseH / 2) + 15);
     g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, (engine.baseH / 2) + 30);
-
-
   }
+
+  if (ctx.state === STATES.PAUSED) {
+    drawPauseOverlay(g, engine, ctx);
+  }
+
 
   engine.blit();
 }
@@ -115,3 +123,44 @@ function drawDeathBorder(g, w, h) {
   g.restore();
 }
 
+function drawPauseButton(g, w) {
+  g.save();
+  g.fillStyle = CONFIG.ui.textColor;
+  g.textAlign = "right";
+  g.fillText("PAUSE", w - 20, 30);
+  g.restore();
+}
+
+function drawPauseOverlay(g, engine, ctx) {
+  g.save();
+
+  // semi-transparent veil
+  g.globalAlpha = 0.85;
+  g.fillStyle = CONFIG.game.colors.bg;
+  g.fillRect(0, 0, engine.baseW, engine.baseH);
+
+  g.globalAlpha = 1;
+  g.fillStyle = CONFIG.ui.textColor;
+  g.textAlign = "center";
+
+  g.fillText("PAUSE", engine.baseW / 2, 70);
+
+  // info run
+  const mode = ctx.run.mode ?? "-";
+  const time = ctx.run.time.toFixed(1);
+  const best = ctx.bestTime.toFixed(1);
+  const kills = ctx.run.kills ?? 0;
+  const bestKills = ctx.bestKills ?? 0;
+
+  g.fillText(`MODE: ${mode}`, engine.baseW / 2, 110);
+  g.fillText(`TIME: ${time}s`, engine.baseW / 2, 130);
+  g.fillText(`BEST TIME: ${best}s`, engine.baseW / 2, 150);
+
+  if (mode === "ACTION") {
+    g.fillText(`KILLS: ${kills}   BEST KILLS: ${bestKills}`, engine.baseW / 2, 170);
+  }
+
+  g.fillText("Click PAUSE to resume", engine.baseW / 2, 210);
+
+  g.restore();
+}
