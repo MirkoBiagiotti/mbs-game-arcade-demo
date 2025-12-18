@@ -1,3 +1,6 @@
+/**
+ * Entry point: initialize engine and game, start main loop.
+ */
 import { Engine } from "./core/engine.js";
 import { Game } from "./game/game.js";
 

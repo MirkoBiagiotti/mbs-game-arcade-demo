@@ -1,6 +1,11 @@
 import { STATES } from "../core/state.js";
 import { CONFIG } from "../game/config.js";
 
+/**
+ * Render everything to the engine's offscreen canvas and blit to screen.
+ * @param {Engine} engine
+ * @param {Game} ctx
+ */
 export function renderAll(engine, ctx) {
   const g = engine.gctx;
   engine.clear(CONFIG.game.colors.bg);
@@ -64,6 +69,9 @@ export function renderAll(engine, ctx) {
   engine.blit();
 }
 
+/**
+ * Draw a filled square.
+ */
 function drawSquare(g, x, y, size, fill, stroke = null) {
   const s = Math.round(size);
   const rx = Math.round(x - s / 2);
@@ -79,6 +87,9 @@ function drawSquare(g, x, y, size, fill, stroke = null) {
   }
 }
 
+/**
+ * Draw a filled circle.
+ */
 function drawCircle(g, x, y, diameter, fill, stroke = null) {
   const r = Math.max(1, Math.round(diameter / 2));
   const cx = Math.round(x);
@@ -98,6 +109,9 @@ function drawCircle(g, x, y, diameter, fill, stroke = null) {
   }
 }
 
+/**
+ * Draw entity according to its shape.
+ */
 function drawEntity(g, e) {
   if (e.shape === "circle") {
     drawCircle(g, e.x, e.y, e.size, e.fill, e.stroke);
@@ -109,6 +123,9 @@ function drawEntity(g, e) {
   }
 }
 
+/**
+ * Draw bounding death border.
+ */
 function drawDeathBorder(g, w, h) {
   const x = 0;
   const y = 0;
@@ -123,6 +140,9 @@ function drawDeathBorder(g, w, h) {
   g.restore();
 }
 
+/**
+ * Draw simple pause label (clickable area handled elsewhere).
+ */
 function drawPauseButton(g, w) {
   g.save();
   g.fillStyle = CONFIG.ui.textColor;
@@ -131,6 +151,9 @@ function drawPauseButton(g, w) {
   g.restore();
 }
 
+/**
+ * Draw the pause overlay and run info.
+ */
 function drawPauseOverlay(g, engine, ctx) {
   g.save();
 

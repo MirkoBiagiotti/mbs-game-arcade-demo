@@ -1,10 +1,17 @@
 import { CONFIG } from "../config.js";
 import { createEnemy } from "../entities.js";
 
+/**
+ * Compute difficulty factor from elapsed time.
+ * @param {number} time
+ */
 export function difficulty(time) {
   return Math.min(CONFIG.difficulty.max, time * CONFIG.difficulty.k);
 }
 
+/**
+ * Update spawn timer and spawn enemies as needed.
+ */
 export function updateSpawn(run, dt, d, w, h) {
   run.spawnT += dt;
 
@@ -19,6 +26,7 @@ export function updateSpawn(run, dt, d, w, h) {
   }
 }
 
+// internal
 function spawnOne(d, w, h) {
   const size = CONFIG.enemies.sizeMin + Math.random() * (CONFIG.enemies.sizeMax - CONFIG.enemies.sizeMin);
   const speed = (CONFIG.enemies.speedMin + Math.random() * (CONFIG.enemies.speedMax - CONFIG.enemies.speedMin))

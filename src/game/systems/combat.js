@@ -1,6 +1,14 @@
 import { CONFIG } from "../config.js";
 import { pointSegmentDistance } from "./collision.js";
 
+/**
+ * Handle shot input and update shot state (cooldown, duration).
+ * @param {Object} run
+ * @param {Object} player
+ * @param {Object} input
+ * @param {number} dt
+ * @param {number} d - difficulty
+ */
 export function updateShot(run, player, input, dt, d) {
   const shot = run.shot;
 
@@ -34,6 +42,10 @@ export function updateShot(run, player, input, dt, d) {
   }
 }
 
+/**
+ * Remove enemies intersecting a line segment.
+ * @returns {number} number of killed enemies
+ */
 export function killEnemiesAlongLine(run, x1, y1, x2, y2, thickness = 0) {
   let killed = 0;
   for (let i = run.enemies.length - 1; i >= 0; i--) {

@@ -1,3 +1,6 @@
+/**
+ * Configuration constants for the game (colors, speeds, sizes, etc.).
+ */
 export const CONFIG = {
   game: {
     colors: {

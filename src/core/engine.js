@@ -1,4 +1,14 @@
+/**
+ * Engine: handles the game loop, input, and rendering setup.
+ */
 export class Engine {
+  /**
+   * Create engine.
+   * @param {Object} options
+   * @param {HTMLCanvasElement} options.screen - Main display canvas
+   * @param {number} [options.baseW=480] - Base game width
+   * @param {number} [options.baseH=270] - Base game height
+   */
   constructor({ screen, baseW = 480, baseH = 270 }) {
     this.screen = screen;
     this.sctx = screen.getContext("2d");
@@ -27,6 +37,11 @@ export class Engine {
     window.addEventListener("resize", () => this._resize());
   }
 
+  /**
+   * Handle keyboard events and update keys state.
+   * @param {KeyboardEvent} e
+   * @param {boolean} down
+   */
   _onKey(e, down) {
     const k = e.key.toLowerCase();
     if (k === "w" || k === "arrowup") this.keys.up = down;
@@ -36,6 +51,9 @@ export class Engine {
   }
 
 
+  /**
+   * Bind pointer input events to the screen.
+   */
   _bindInput() {
     const onDown = (e) => {
       this.pointer.down = true;
@@ -50,6 +68,10 @@ export class Engine {
     window.addEventListener("pointerup", onUp);
   }
 
+  /**
+   * Update pointer coordinates (game-space) from a DOM event.
+   * @param {PointerEvent} e
+   */
   _updatePointer(e) {
     const rect = this.screen.getBoundingClientRect();
     const dpr = this._dpr || (window.devicePixelRatio || 1);
@@ -62,6 +84,9 @@ export class Engine {
     this.pointer.y = y;
   }
 
+  /**
+   * Resize the screen and compute scaling/offset for rendering.
+   */
   _resize() {
     const dpr = window.devicePixelRatio || 1;
     this._dpr = dpr;
@@ -82,6 +107,10 @@ export class Engine {
     this.gctx.imageSmoothingEnabled = false;
   }
 
+  /**
+   * Start the main loop, calling stepFn(dt) each frame.
+   * @param {function(number):void} stepFn - frame step function receiving dt (seconds)
+   */
   start(stepFn) {
     const tick = (t) => {
       const now = t / 1000;
@@ -98,11 +127,18 @@ export class Engine {
     requestAnimationFrame(tick);
   }
 
+  /**
+   * Clear the game canvas with given color.
+   * @param {string} [color="#000"] - fill color
+   */
   clear(color = "#000") {
     this.gctx.fillStyle = color;
     this.gctx.fillRect(0, 0, this.baseW, this.baseH);
   }
 
+  /**
+   * Draw the offscreen game canvas to the screen with scaling and offsets.
+   */
   blit() {
     const { sctx, gameCanvas } = this;
     sctx.clearRect(0, 0, this.screen.width, this.screen.height);

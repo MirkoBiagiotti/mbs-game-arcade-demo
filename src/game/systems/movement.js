@@ -1,3 +1,10 @@
+/**
+ * Update player position from input (keys/pointer).
+ * @param {Object} player
+ * @param {Object} input
+ * @param {number} dt
+ * @param {number} speed
+ */
 export function updatePlayerMove(player, input, dt, speed) {
   let ax = 0, ay = 0;
 
@@ -23,11 +30,17 @@ export function updatePlayerMove(player, input, dt, speed) {
   player.y += ay * speed * dt;
 }
 
+/**
+ * Clamp player position inside bounds.
+ */
 export function clampPlayer(player, w, h) {
   player.x = Math.max(0, Math.min(w, player.x));
   player.y = Math.max(0, Math.min(h, player.y));
 }
 
+/**
+ * Move enemies towards player.
+ */
 export function updateEnemies(enemies, player, dt) {
   for (const en of enemies) {
     const dx = player.x - en.x;

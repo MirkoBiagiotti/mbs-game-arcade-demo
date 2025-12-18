@@ -1,3 +1,6 @@
+/**
+ * Axis-aligned bounding box intersection test.
+ */
 export function aabbHit(x1, y1, w1, h1, x2, y2, w2, h2) {
   const aL = x1 - w1 / 2, aR = x1 + w1 / 2;
   const aT = y1 - h1 / 2, aB = y1 + h1 / 2;
@@ -6,6 +9,9 @@ export function aabbHit(x1, y1, w1, h1, x2, y2, w2, h2) {
   return aL <= bR && aR >= bL && aT <= bB && aB >= bT;
 }
 
+/**
+ * Distance from a point to a line segment.
+ */
 export function pointSegmentDistance(px, py, x1, y1, x2, y2) {
   const vx = x2 - x1, vy = y2 - y1;
   const wx = px - x1, wy = py - y1;
@@ -22,6 +28,9 @@ export function pointSegmentDistance(px, py, x1, y1, x2, y2) {
   return Math.hypot(px - bx, py - by);
 }
 
+/**
+ * Check whether an entity touches screen border.
+ */
 export function touchingBorder(player, w, h) {
   const half = player.size / 2;
   return (
@@ -32,6 +41,9 @@ export function touchingBorder(player, w, h) {
   );
 }
 
+/**
+ * Generic collision test between two entities, dispatches by shape.
+ */
 export function hitEntity(a, b) {
   const sa = a.shape, sb = b.shape;
 
@@ -53,10 +65,16 @@ export function hitEntity(a, b) {
   return aabbHit(a.x, a.y, a.size, a.size, b.x, b.y, b.size, b.size);
 }
 
+/**
+ * Rect-rect hit using AABB.
+ */
 export function hitRectRect(a, b) {
   return aabbHit(a.x, a.y, a.size, a.size, b.x, b.y, b.size, b.size);
 }
 
+/**
+ * Circle-circle collision.
+ */
 export function hitCircleCircle(a, b) {
   const ra = a.size / 2;
   const rb = b.size / 2;
@@ -66,6 +84,9 @@ export function hitCircleCircle(a, b) {
   return (dx * dx + dy * dy) <= (r * r);
 }
 
+/**
+ * Circle-rect collision test.
+ */
 export function hitCircleRect(circle, rect) {
   const r = circle.size / 2;
   const half = rect.size / 2;
@@ -79,6 +100,7 @@ export function hitCircleRect(circle, rect) {
   return (dx * dx + dy * dy) <= (r * r);
 }
 
+// internal
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
 }

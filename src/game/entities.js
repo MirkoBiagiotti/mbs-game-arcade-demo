@@ -1,5 +1,11 @@
 import { CONFIG } from "./config.js";
 
+/**
+ * Create a player entity.
+ * @param {number} w - game width
+ * @param {number} h - game height
+ * @returns {Object}
+ */
 export function createPlayer(w, h) {
   return {
     x: w / 2,
@@ -13,6 +19,10 @@ export function createPlayer(w, h) {
   };
 }
 
+/**
+ * Create the runtime state for a running game.
+ * @returns {Object}
+ */
 export function createRunState() {
   return {
     time: 0,
@@ -24,6 +34,11 @@ export function createRunState() {
   };
 }
 
+/**
+ * Create an enemy entity.
+ * @param {Object} opts
+ * @returns {Object}
+ */
 export function createEnemy({ x, y, size, speed, shape, fill, stroke }) {
   return { x, y, size, speed, shape, fill, stroke };
 }

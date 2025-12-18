@@ -1,5 +1,6 @@
+# Fluff Arcade - Demo Game ✨
 
-# mbs-game-arcade ✨
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A small JavaScript arcade game: an educational project demonstrating a modular architecture for game entities, systems, and rendering.
 
@@ -53,9 +54,8 @@ src/
 
 ## ⚖️ License
 
-This project is released under the **MIT** license — see the `LICENSE` file (if present) or add a license of your choice.
+This project is released under the **MIT** license — see the `LICENSE` file.
 
 ---
 
 If you need help or want to suggest improvements, open an issue or contact me via the repository.
-

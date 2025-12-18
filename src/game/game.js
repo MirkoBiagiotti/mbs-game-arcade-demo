@@ -10,6 +10,9 @@ import { renderAll } from "../render/renderer.js";
 import { handlePlayerHits } from "./systems/growth.js";
 
 
+/**
+ * Game: manages game state, update and render flow.
+ */
 export class Game {
   constructor(engine) {
     this.e = engine;
@@ -22,6 +25,10 @@ export class Game {
     this.run = createRunState();
   }
 
+  /**
+   * Advance game state by dt seconds.
+   * @param {number} dt
+   */
   update(dt) {
     const input = { pointer: this.e.pointer, keys: this.e.keys };
     // --- pause: text button on top dx ---
@@ -83,10 +90,17 @@ export class Game {
     }
   }
 
+  /**
+   * Render current game state.
+   */
   render() {
     renderAll(this.e, this);
   }
 
+  /**
+   * Reset run-specific data to start a new run.
+   * @private
+   */
   _startRun() {
     this.run.time = 0;
     this.run.enemies.length = 0;
@@ -101,6 +115,10 @@ export class Game {
     this.player.size = CONFIG.player.minSize;
   }
 
+  /**
+   * Handle end-of-run bookkeeping (best scores).
+   * @private
+   */
   _gameOver() {
     if (this.run.time > this.bestTime) {
       this.bestTime = this.run.time;
@@ -113,11 +131,23 @@ export class Game {
   }
 }
 
+/**
+ * Check if a point hits the player bounding box.
+ * @param {Object} p
+ * @param {number} x
+ * @param {number} y
+ */
 function hitPlayer(p, x, y) {
   const half = p.size / 2;
   return x >= p.x - half && x <= p.x + half && y >= p.y - half && y <= p.y + half;
 }
 
+/**
+ * Check if pause button was clicked.
+ * @param {number} px
+ * @param {number} py
+ * @param {number} w
+ */
 function hitPauseButton(px, py, w) {
   // "Simple" clickable area (top right text)
   // Tuning: If the UI changes, it updates only here and in the renderer
