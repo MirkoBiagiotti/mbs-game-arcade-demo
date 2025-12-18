@@ -7,8 +7,6 @@ export function renderAll(engine, ctx) {
 
   // player
   drawEntity(g, ctx.player);
-
-
   // enemies
   for (const en of ctx.run.enemies) {
     drawEntity(g, en);
@@ -18,7 +16,7 @@ export function renderAll(engine, ctx) {
   if (ctx.run.shot.active) {
     g.save();
     g.globalAlpha = 0.9;
-    g.strokeStyle = "#ff0000";
+    g.strokeStyle = CONFIG.shot.colors.strokeStyle;
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(Math.round(ctx.player.x), Math.round(ctx.player.y));
@@ -36,15 +34,22 @@ export function renderAll(engine, ctx) {
 
   g.textAlign = "center";
   if (ctx.state === STATES.MENU) {
-    g.fillText("TOCCA IL PLAYER", engine.baseW / 2, 40);
+    g.fillText("TOUCH THE PLAYER", engine.baseW / 2, 40);
   } else if (ctx.state === STATES.CHOOSE) {
-    g.fillText("SX: MOVIMENTO  |  DX: AZIONE", engine.baseW / 2, 40);
-    g.fillText(`BEST: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 60);
+    g.fillText("TOUCH SX: MOVE GAME  |  TOUCH DX: ACTION GAME", engine.baseW / 2, 40);
+    g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 60);
+    g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, 80);
   } else if (ctx.state === STATES.RUN) {
     g.fillText(`TIME: ${ctx.run.time.toFixed(1)}s   BEST: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 16);
+    if (ctx.run.mode === "ACTION") {
+      g.fillText(`KILLS: ${ctx.run.kills}`, engine.baseW / 2, 34);
+    }
   } else if (ctx.state === STATES.GAMEOVER) {
     g.fillText(`GAME OVER  -  TIME: ${ctx.run.time.toFixed(1)}s`, engine.baseW / 2, 50);
-    g.fillText(`BEST: ${ctx.bestTime.toFixed(1)}s  (tocca per continuare)`, engine.baseW / 2, 70);
+    g.fillText(`BEST TIME: ${ctx.bestTime.toFixed(1)}s`, engine.baseW / 2, 60);
+    g.fillText(`BEST KILLS: ${ctx.bestKills}`, engine.baseW / 2, 80);
+
+
   }
 
   engine.blit();
@@ -90,7 +95,7 @@ function drawEntity(g, e) {
   } else if (e.shape === "rect") {
     drawSquare(g, e.x, e.y, e.size, e.fill, e.stroke);
   } else {
-    // fallback: se aggiungi una shape e dimentichi il renderer
+    // fallback: if you add a shape and forget the renderer
     drawSquare(g, e.x, e.y, e.size, e.fill, e.stroke);
   }
 }

@@ -92,7 +92,7 @@ export class Engine {
 
       stepFn(dt);
 
-      // reset “pressed” ogni frame
+      // reset “pressed” each frame
       this.pointer.pressed = false;
 
       requestAnimationFrame(tick);

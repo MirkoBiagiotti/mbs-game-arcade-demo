@@ -1,6 +1,6 @@
 import { CONFIG } from "./config.js";
 import { STATES, setState } from "../core/state.js";
-import { loadBestTime, saveBestTime } from "../core/storage.js";
+import { loadBestTime, saveBestTime, loadBestKills,saveBestKills } from "../core/storage.js";
 import { createPlayer, createRunState } from "./entities.js";
 import { difficulty, updateSpawn } from "./systems/spawner.js";
 import { updatePlayerMove, clampPlayer, updateEnemies } from "./systems/movement.js";
@@ -16,6 +16,7 @@ export class Game {
 
     this.state = STATES.MENU;
     this.bestTime = loadBestTime();
+    this.bestKills = loadBestKills();
 
     this.player = createPlayer(engine.baseW, engine.baseH);
     this.run = createRunState();
@@ -81,6 +82,7 @@ export class Game {
     this.run.shot.active = false;
     this.run.shot.t = 0;
     this.run.shot.cd = 0;
+    this.run.kills = 0;
 
     this.player.x = this.e.baseW / 2;
     this.player.y = this.e.baseH / 2;
@@ -91,6 +93,10 @@ export class Game {
     if (this.run.time > this.bestTime) {
       this.bestTime = this.run.time;
       saveBestTime(this.bestTime);
+    }
+    if(this.run.kills > this.bestKills) {
+      this.bestKills = this.run.kills;
+      saveBestKills(this.bestKills);
     }
   }
 }

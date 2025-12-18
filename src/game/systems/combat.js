@@ -20,6 +20,7 @@ export function updateShot(run, player, input, dt, d) {
 
     const thickness = CONFIG.action.thicknessBase + d * CONFIG.action.thicknessPerDifficulty;
     const killed = killEnemiesAlongLine(run, player.x, player.y, shot.x2, shot.y2, thickness);
+    run.kills += killed;
 
     // opzionale: anti-stallo
     if (CONFIG.action.sizeRefundPerKill > 0 && killed > 0) {
@@ -33,12 +34,12 @@ export function updateShot(run, player, input, dt, d) {
   }
 }
 
-export function killEnemiesAlongLine(run, x1, y1, x2, y2, thickness) {
+export function killEnemiesAlongLine(run, x1, y1, x2, y2, thickness = 0) {
   let killed = 0;
   for (let i = run.enemies.length - 1; i >= 0; i--) {
     const en = run.enemies[i];
     const dist = pointSegmentDistance(en.x, en.y, x1, y1, x2, y2);
-    if (dist <= thickness + en.size * 0.5) {
+    if (dist <= en.size + thickness) {
       run.enemies.splice(i, 1);
       killed++;
     }

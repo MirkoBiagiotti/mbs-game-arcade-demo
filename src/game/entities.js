@@ -7,10 +7,7 @@ export function createPlayer(w, h) {
     size: CONFIG.player.minSize,
     minSize: CONFIG.player.minSize,
     speed: CONFIG.player.moveSpeed,
-
     shape: CONFIG.shapes.player,
-
-    // ✅ colori in entità
     fill: CONFIG.player.colors.fill,
     stroke: CONFIG.player.colors.stroke,
   };
@@ -19,16 +16,11 @@ export function createPlayer(w, h) {
 export function createRunState() {
   return {
     time: 0,
-    mode: null,         // "MOVE" | "ACTION"
+    mode: null,
     enemies: [],
     spawnT: 0,
-    shot: {
-      active: false,
-      t: 0,
-      cd: 0,
-      x2: 0,
-      y2: 0,
-    },
+    kills: 0,
+    shot: { active: false, t: 0, cd: 0, x2: 0, y2: 0, },
   };
 }
 

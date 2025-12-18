@@ -15,8 +15,8 @@ export const CONFIG = {
   },
 
   spawn: {
-    baseInterval: 1.1,
-    intervalMin: 0.22,
+    baseInterval: 1,
+    intervalMin: 0.10,
     intervalDecreasePerDifficulty: 0.08,
   },
 
@@ -29,9 +29,10 @@ export const CONFIG = {
   enemies: {
     sizeMin: 9,
     sizeMax: 27,
+    sizeStep: 0.0981,
     speedMin: 9.81,
     speedMax: 98.1,
-    speedPerDifficulty: 9.81,
+    speedPerDifficulty: 0.981,
     colors: {
       fill: "#000",     // speculare del player
       stroke: "#fff",
@@ -53,10 +54,9 @@ export const CONFIG = {
     cooldownMin: 0.08,
     cooldownDecreasePerDifficulty: 0.02,
     duration: 0.06,
-    thicknessBase: 10,
-    thicknessPerDifficulty: 2,
-    // se lo usi come anti-stallo
-    sizeRefundPerKill: 0.0, // tienilo 0 per ora se vuoi solo fix strutturali
+    thicknessBase: 1,
+    thicknessPerDifficulty: 1,
+    sizeRefundPerKill: 0.0,
   },
 
   colors: {
@@ -64,13 +64,13 @@ export const CONFIG = {
 
     player: {
       fill: "#fff",
-      stroke: null, // oppure "#000" se vuoi bordo
+      stroke: null,
     },
 
     enemy: {
-      fill: "#000",     // speculare del player
+      fill: "#000",     
       stroke: "#fff",
-      // opzionale: accento per differenziare “tier” senza cambiare il concetto
+      // optional: accent to differentiate “tier” without changing the concept
       tier1: "#2b0a0a",
       tier2: "#6c0c0cff",
       tier3: "#ff00d9",
@@ -82,8 +82,8 @@ export const CONFIG = {
   },
 
   shapes: {
-    player: "circle",                 // player sempre cerchio
-    enemyPool: ["rect"] //["rect", "circle"],    // aggiungere altre in futuro
+    player: "circle",
+    enemyPool: ["rect"], // add more in the future eg: ["rect", "circle"]
   },
 
   ui: {
