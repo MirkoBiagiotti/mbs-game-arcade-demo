@@ -59,3 +59,9 @@ This project is released under the **MIT** license — see the `LICENSE` file.
 ---
 
 If you need help or want to suggest improvements, open an issue or contact me via the repository.
+
+---
+
+## 📦 Distribution
+
+A ready-to-share build is available in the `dist/` folder. Open `dist/index.html` in a browser (it contains a single `bundle.js` and `style.css`) — you can share the `dist/` directory as a standalone package without needing a build step.
